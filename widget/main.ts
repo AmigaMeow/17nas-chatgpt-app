@@ -39,7 +39,7 @@ let cardKind:CardKind='combined',requestedCountry:string|null=null,started=false
 const hasProbe=()=>cardKind==='connection'||cardKind==='combined';
 declare const APP_PUBLIC_ORIGIN:string;
 let origin=window.parent!==window?APP_PUBLIC_ORIGIN:location.origin,probeUrl:string|null=null;
-const app=new App({name:'17NAS IPv6 Checker & Stats',version:'0.2.1'},{},{autoResize:false});
+const app=new App({name:'17NAS IPv6 Checker & Stats',version:'0.2.4'},{},{autoResize:false});
 const supportedFlags=new Set(flagCodes);
 // Measure content, never the host viewport: a tall iframe must also shrink on collapse.
 let resizePending=false,lastSize='';

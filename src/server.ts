@@ -51,7 +51,7 @@ export async function startServer() {
  const root=resolve(process.env.APP_ASSETS_DIR??dirname(fileURLToPath(import.meta.url)));
  let geo:Reader<CityResponse>|null=null;
  try{geo=await open<CityResponse>(process.env.APP_GEO_DB??'/var/lib/17nas-chatgpt-app/geo/GeoLite2-City.mmdb');}catch{/* Country falls back to Unknown. */}
- const env:AppEnv={PUBLIC_ORIGIN:process.env.APP_PUBLIC_ORIGIN??'http://127.0.0.1:8791',IPV6_PROBE_URL:process.env.APP_IPV6_PROBE_URL??'',RELEASE:'0.2.1',STATS:new FileStats(process.env.APP_STATS_FILE??'/var/lib/17nas-chatgpt-app/stats/snapshot.json'),ASSETS:{async fetch(request){
+ const env:AppEnv={PUBLIC_ORIGIN:process.env.APP_PUBLIC_ORIGIN??'http://127.0.0.1:8791',IPV6_PROBE_URL:process.env.APP_IPV6_PROBE_URL??'',RELEASE:'0.2.4',STATS:new FileStats(process.env.APP_STATS_FILE??'/var/lib/17nas-chatgpt-app/stats/snapshot.json'),ASSETS:{async fetch(request){
   const pathname=new URL(request.url).pathname;
   const path=pathname==='/'?'/index.html':pathname;
   if(request.method!=='GET'&&request.method!=='HEAD')return new Response(null,{status:405});
