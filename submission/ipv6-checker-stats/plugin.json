@@ -18,7 +18,7 @@
   "name": "ipv6-checker-stats",
   "repository": "https://github.com/AmigaMeow/17nas-chatgpt-app",
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -34,11 +34,11 @@
           "Show me how to check whether NAT restrictions could be involved in multiplayer game disconnections."
         ],
         "developerName": "jiahui zhang",
-        "displayName": "IPv6 Checker & Stats",
+        "displayName": "Network Check & IPv6",
         "logo": "./assets/logo.png",
         "longDescription": "Check browser IPv6 reachability, observed IPv4/IPv6 transports and HTTP request duration in an interactive ChatGPT card. View country-level attribution and share the completed measurement for explanation. Explore APNIC Labs global IPv6 adoption and country rankings with source dates, separately from eligible 17NAS country aggregates. The NAT card opens an external test guide; it does not determine NAT type or diagnose game disconnections. Failed probes remain unverified, and HTTP request duration is not ping latency. The application processes source addresses transiently for networking, country estimation and abuse protection; raw IP addresses, ASNs and cities are not included in app results. Infrastructure providers process network requests under their own policies.",
         "privacyPolicyURL": "https://mcp.17nas.com/privacy.html",
-        "shortDescription": "IPv6 checks & global stats",
+        "shortDescription": "IPv6 stats & NAT guidance",
         "supportURL": "https://mcp.17nas.com/support.html",
         "termsOfServiceURL": "https://mcp.17nas.com/terms.html",
         "websiteURL": "https://mcp.17nas.com/"
@@ -97,7 +97,7 @@
         "commerce_description": "The plugin and the linked NAT test are free. No purchases, payments, or subscriptions are offered."
       },
       "publication": {
-        "release_notes": "Corrects per-tool open-world annotations to match the NAT guide and bounded statistics catalog, retains explicit boolean annotations for all five tools, and refreshes the app icon. Network measurements and privacy boundaries are unchanged.",
+        "release_notes": "Updates the directory name to Network Check & IPv6 and the subtitle to IPv6 stats & NAT guidance.",
         "countries": []
       }
     }
