@@ -3,7 +3,7 @@
   "mcpServers": {
     "ipv6-checker-stats": {
       "type": "streamable-http",
-      "url": "https://mcp.17nas.com/releases/0.2.4/mcp",
+      "url": "https://mcp.17nas.com/mcp",
       "extensions": {
         "com.openai": {
           "auth": {
