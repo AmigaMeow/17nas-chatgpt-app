@@ -1,7 +1,7 @@
 import type { BrowserConnection } from '../src/index';
 import flagCodes from './flag-codes.json';
 import { App } from '@modelcontextprotocol/ext-apps';
-import { countryName,normalizeLocale,number,strings,type Locale } from '../src/i18n';
+import { countryName,normalizeLocale,natTestUrl,number,strings,type Locale } from '../src/i18n';
 import { connectionResult } from './connection-result';
 
 type CardKind='connection'|'network'|'nat'|'statistics'|'combined';
@@ -20,10 +20,10 @@ async function publishContext(){
  try{await app.updateModelContext({structuredContent:value,content:[{type:'text',text:JSON.stringify(value)}]});}catch{/* The card remains usable if the host does not accept context updates. */}
 }
 async function shareResults(){
- if(!measurement||busy||loading||sharing)return;
- const result=measurement;
+ if(busy||loading||sharing)return;
+ const prompt = cardKind === 'nat' ? natPrompt() : measurement && strings(locale).sharePrompt+'\n'+JSON.stringify(measurement);
+ if(!prompt)return;
  sharing=true;shareFeedback='';render();
- const prompt=strings(locale).sharePrompt+'\n'+JSON.stringify(result);
  try{
   if(connected&&app.getHostCapabilities()?.message){
    await publishContext();
@@ -71,14 +71,40 @@ function date(value:string|null|undefined) {
 function countryFlag(region:string):HTMLElement {
  const code=region.toLowerCase();
  const fallback=()=>{const placeholder=document.createElement('span');placeholder.className='flag flag-fallback';placeholder.textContent=/^[a-z]{2}$/.test(code)?code.toUpperCase():'–';placeholder.setAttribute('aria-hidden','true');return placeholder;};
- if(!supportedFlags.has(code))return fallback();
+ if(code==='xx'||!supportedFlags.has(code))return fallback();
  const flag=document.createElement('img');flag.className='flag';flag.alt='';flag.setAttribute('aria-hidden','true');flag.width=20;flag.height=15;flag.decoding='async';flag.referrerPolicy='no-referrer';
  flag.onerror=()=>flag.replaceWith(fallback());flag.src=`${origin}/flags/${code}.svg`;return flag;
 }
+function natSelection() {
+ const value = (el('natResult') as HTMLSelectElement).value;
+ switch(value) {
+  case 'NAT1': case 'NAT3': case 'NAT4': case 'inconclusive': return value;
+  default: return undefined;
+ }
+}
+
+function natPrompt() {
+ const result = natSelection();
+ if(!result)return;
+ const high = result !== 'inconclusive' && (el('natHigh') as HTMLInputElement).checked;
+ return strings(locale).natSharePrompt+'\n'+JSON.stringify({
+  source:'17NAS external browser test', reportedBy:'user', result,
+  webConfidence:high?'high':'unconfirmed'
+ });
+}
+
 function render() {
  document.documentElement.lang=locale;
  const s=strings(locale);
  for(const id of ['title','aboutData','sampleDetails','sampleContext','ownTitle','apnicTitle','footerSummary','diagnosticsTitle','details','privacy','terms','connectionTitle','networkTitle','networkHelp','natTitle','natDescription','natCaveat','natLink'])text(id,s[id as keyof typeof s]);
+ if(cardKind==='nat'){
+  const result = natSelection();
+  (el('natLink') as HTMLAnchorElement).href=natTestUrl(locale);
+  for(const key of ['natResultLabel','natChoose','natIncomplete','natHighLabel'] as const)text(key,s[key]);
+  el('natConfidenceRow').hidden=!result||result==='inconclusive';
+  const guidance={NAT1:s.natOne,NAT3:s.natThree,NAT4:s.natFour,inconclusive:s.natRetry};
+  text('natInterpretation',result?guidance[result]:'');
+ }
  renderConnections();
  text('translation',s._status==='pending_professional_translation'?s.translationPending:'');
  el('detection').hidden=!hasProbe();
@@ -94,11 +120,11 @@ function render() {
  el('status').dataset.state=state;
  text('status',busy||loading?s.checking:state==='supported'?s.supported:state==='unsupported'?s.unsupported:s.unverified);
  text('check',s.recheck);(el('check') as HTMLButtonElement).disabled=busy||loading;
- el('share').hidden=(!hasProbe()&&cardKind!=='network')||!canShare();
- text('share',sharing?s.sharingResults:s.shareResults);
- (el('share') as HTMLButtonElement).disabled=busy||loading||sharing||!measurement;
+ el('share').hidden=(!hasProbe()&&cardKind!=='network'&&cardKind!=='nat')||!canShare();
+ text('share',sharing?s.sharingResults:cardKind==='nat'?s.natDiscuss:s.shareResults);
+ (el('share') as HTMLButtonElement).disabled=busy||loading||sharing||(cardKind==='nat'?!natSelection():!measurement);
  text('shareFeedback',shareFeedback?s[shareFeedback as 'shareSent'|'shareFailed']:'');
- el('shareHelp').hidden=el('share').hidden; text('shareHelp',s.shareHelp);
+ el('shareHelp').hidden=el('share').hidden; text('shareHelp',cardKind==='nat'?s.natPrivacy:s.shareHelp);
  text('loading',loading?(cardKind==='network'?s.networkPending:hasProbe()?s.checking:s.loading):'');
  text('checkHelp',!checked?s.checkHelp:state==='supported'?s.supportedHelp:state==='unsupported'?s.unsupportedHelp:s.unverifiedHelp);
  if(busy||loading)text('checkHelp',s.checking);
@@ -290,6 +316,11 @@ async function check() {
 }
 el('check').onclick=check;
 el('share').onclick=shareResults;
+el('natResult').onchange=()=>{
+ (el('natHigh') as HTMLInputElement).checked=false;
+ shareFeedback='';render();
+};
+el('natHigh').onchange=()=>{shareFeedback='';render();};
 app.ontoolresult=({structuredContent})=>{if(structuredContent)apply(structuredContent as Data);};
 app.onhostcontextchanged=context=>{if(context.locale&&!conversationLocale)locale=normalizeLocale(context.locale);render();};
 render();

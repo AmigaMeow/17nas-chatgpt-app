@@ -65,7 +65,7 @@ describe('App MCP protocol',()=>{
   };
   expect(list.result.tools.map((tool:any)=>tool.name).sort()).toEqual(Object.keys(openWorldByName).sort());
   for(const tool of list.result.tools){
-   expect(tool._meta.ui.resourceUri).toBe('ui://17nas/ipv6-card-v3.html');
+   expect(tool._meta.ui.resourceUri).toBe('ui://17nas/ipv6-card-v4.html');
    expect(tool.annotations).toMatchObject({readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:openWorldByName[tool.name]});
    for(const key of ['readOnlyHint','destructiveHint','idempotentHint','openWorldHint']){
     expect(Object.hasOwn(tool.annotations,key)).toBe(true);
@@ -80,6 +80,16 @@ describe('App MCP protocol',()=>{
   expect(nat.result.content[0].text).toContain('does not determine NAT type');
   const prompts=await rpc('prompts/get',{name:'check_network_ipv6'});
   expect(prompts.result.messages[0].content.text).toBe('Check my browser connection and IPv6 reachability.');
+ });
+ it('keeps the NAT tool text and structured link in the same supported website language',async()=>{
+  for(const [locale,language] of [['zh-Hant','zh-TW'],['ja','ja-JP'],['de','en-US']]){
+   const {result}=await rpc('tools/call',{name:'get_nat_troubleshooting_guide',arguments:{locale}});
+   const link='https://17nas.com/nat-test.php?lang='+language;
+   expect(result.structuredContent).toMatchObject({natTestUrl:link,natStatus:'not_tested'});
+   expect(result.content[0].text).toContain(link);
+  }
+  const old=await rpc('resources/read',{uri:'ui://17nas/ipv6-card-v3.html'});
+  expect(old.result.contents[0].uri).toBe('ui://17nas/ipv6-card-v3.html');
  });
  it('does not write arbitrary MCP parameters or tool arguments to logs',async()=>{
   const log=vi.spyOn(console,'log').mockImplementation(()=>{});

@@ -17,3 +17,9 @@ export function normalizeLocale(value: unknown): Locale {
 export function strings(locale: unknown) {return dictionaries[normalizeLocale(locale)];}
 export function number(value:number,locale:Locale){return new Intl.NumberFormat(locale,{useGrouping:!locale.startsWith('zh')}).format(value);}
 export function countryName(code:string,locale:Locale){if(code==='XX')return strings(locale).unknown;return new Intl.DisplayNames([locale],{type:'region'}).of(code)||strings(locale).unknown;}
+
+/** The external NAT page publishes these five language routes. */
+export function natTestUrl(locale: Locale) {
+ const language = {'zh-CN':'zh-CN','zh-TW':'zh-TW',ja:'ja-JP',ko:'ko-KR',en:'en-US',de:'en-US',es:'en-US',fr:'en-US'}[locale];
+ return 'https://17nas.com/nat-test.php?lang=' + language;
+}

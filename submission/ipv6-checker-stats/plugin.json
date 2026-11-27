@@ -18,7 +18,7 @@
   "name": "ipv6-checker-stats",
   "repository": "https://github.com/AmigaMeow/17nas-chatgpt-app",
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -36,7 +36,7 @@
         "developerName": "jiahui zhang",
         "displayName": "Network Check & IPv6",
         "logo": "./assets/logo.png",
-        "longDescription": "Check browser IPv6 reachability, observed IPv4/IPv6 transports and HTTP request duration in an interactive ChatGPT card. View country-level attribution and share the completed measurement for explanation. Explore APNIC Labs global IPv6 adoption and country rankings with source dates, separately from eligible 17NAS country aggregates. The NAT card opens an external test guide; it does not determine NAT type or diagnose game disconnections. Failed probes remain unverified, and HTTP request duration is not ping latency. The application processes source addresses transiently for networking, country estimation and abuse protection; raw IP addresses, ASNs and cities are not included in app results. Infrastructure providers process network requests under their own policies.",
+        "longDescription": "Check browser IPv6 reachability, observed IPv4/IPv6 transports and HTTP request duration in an interactive ChatGPT card. View country-level attribution and share the completed measurement for explanation. Explore APNIC Labs global IPv6 adoption and country rankings with source dates, separately from eligible 17NAS country aggregates. The NAT card links to a free external test. Choose the result shown on 17NAS to see its limits and discuss it in chat. The card does not measure NAT or diagnose game disconnections. Failed probes remain unverified, and HTTP request duration is not ping latency. The application processes source addresses transiently for networking, country estimation and abuse protection; raw IP addresses, ASNs and cities are not included in app results. Infrastructure providers process network requests under their own policies.",
         "privacyPolicyURL": "https://mcp.17nas.com/privacy.html",
         "shortDescription": "IPv6 stats & NAT guidance",
         "supportURL": "https://mcp.17nas.com/support.html",
@@ -94,10 +94,10 @@
         },
         "demo_recording_url": "https://mcp.17nas.com/demo.html",
         "commerce": false,
-        "commerce_description": "The plugin and the linked NAT test are free. No purchases, payments, or subscriptions are offered."
+        "commerce_description": "The app is free and has no purchase, subscription, or sponsorship entry points. The linked NAT test is free to run. The external 17NAS website also links to an optional sponsorship program."
       },
       "publication": {
-        "release_notes": "Updates the directory name to Network Check & IPv6 and the subtitle to IPv6 stats & NAT guidance.",
+        "release_notes": "Adds localized guidance for user-reported 17NAS NAT test results, including inconclusive tests. Sharing the selected result in chat is optional.",
         "countries": []
       }
     }
